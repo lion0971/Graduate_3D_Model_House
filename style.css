@@ -305,6 +305,34 @@ body {
 }
 
 /* ==========================================
+   ESC執行unlock跳出提示視窗
+   ========================================== */
+#resume-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  /* 穿透 */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+  /* 若與其他 UI 重疊，可自行調整 */
+}
+
+#resume-hint.show {
+  opacity: 1;
+}
+
+/* ==========================================
    ✨ 玻璃擬態左下角說明框
    由 js/ui/loadingScreen.js 控制 .expanded / .ready
    ========================================== */
@@ -509,6 +537,174 @@ body {
     left: 0;
     top: 50%;
     transform: translate(calc(-100% - 4px), -50%);
+  }
+}
+
+/* ==========================================
+   ☀️🌙 太陽軌跡滑桿
+   由 js/ui/slider.js 建立
+   ========================================== */
+.sun-slider-wrap {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 16px 0 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(30, 36, 52, 0.72), rgba(10, 14, 24, 0.72));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  z-index: 300;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.3s ease;
+}
+
+/* 兩端圖示：發光圓球 */
+.sun-orb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: opacity 0.4s ease, box-shadow 0.4s ease;
+}
+
+.sun-orb--sun {
+  background: radial-gradient(circle at 35% 35%, #ffd0a0, #ff8a4c 70%);
+  box-shadow: 0 0 12px rgba(255, 138, 76, 0.6);
+}
+
+.sun-orb--moon {
+  background: radial-gradient(circle at 35% 35%, #bfe6ff, #4facfe 70%);
+  box-shadow: 0 0 12px rgba(79, 172, 254, 0.6);
+}
+
+/* 滑桿軌跡：已填色部分由 JS 設定 --fill */
+.sun-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 200px;
+  height: 6px;
+  margin: 0;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(90deg,
+      #ff9f5a 0%,
+      #ffd97a var(--fill, 15%),
+      rgba(255, 255, 255, 0.15) var(--fill, 15%),
+      rgba(255, 255, 255, 0.15) 100%);
+}
+
+.sun-range::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+  border: none;
+}
+
+.sun-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #ffd97a 60%, #ffb35c);
+  box-shadow:
+    0 0 0 4px rgba(255, 217, 122, 0.18),
+    0 0 12px rgba(255, 217, 122, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sun-range:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 6px rgba(255, 217, 122, 0.22),
+    0 0 18px rgba(255, 217, 122, 0.9);
+}
+
+.sun-range:active::-webkit-slider-thumb {
+  transform: scale(0.95);
+}
+
+.sun-range::-moz-range-track {
+  height: 6px;
+  background: transparent;
+  border: none;
+}
+
+.sun-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #ffd97a 60%, #ffb35c);
+  box-shadow:
+    0 0 0 4px rgba(255, 217, 122, 0.18),
+    0 0 12px rgba(255, 217, 122, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sun-range:hover::-moz-range-thumb {
+  transform: scale(1.15);
+}
+
+/* 分隔線 */
+.sun-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+/* 太陽軌跡圓盤 */
+/* 太陽軌跡圓盤 */
+.sun-dial {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: none;
+  pointer-events: auto;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.5),
+    0 0 6px rgba(255, 255, 255, 0.25),
+    0 0 14px rgba(79, 172, 254, 0.25);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sun-dial:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.5),
+    0 0 8px rgba(255, 255, 255, 0.4),
+    0 0 20px rgba(79, 172, 254, 0.5);
+}
+
+/* 手機：縮短軌跡條，避免整條滑桿超出畫面 */
+@media (max-width: 768px) {
+  .sun-range {
+    width: 130px;
+  }
+
+  .sun-slider-wrap {
+    gap: 10px;
+    padding: 0 12px;
   }
 }
 

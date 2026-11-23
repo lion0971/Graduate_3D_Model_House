@@ -9,6 +9,7 @@ import { sunLight, sunMesh } from '../loop/sun.js';
 import { daySlider, applyDayNight, sliderWrap } from './slider.js';
 import { setClimatePanelInstantVisible } from './climate.js';
 import { setDashboardAvailable } from './dashboard.js';
+import { hideResumeHint } from './resumeHint.js';
 import {
   SHOW_SUN_MESH, DEFAULT_DAY_VALUE, XRAY_TONE_EXPOSURE, XRAY_AMBIENT_INTENSITY,
 } from '../data/constants.js';
@@ -185,9 +186,20 @@ xrayBtn.onclick = (e) => {
   }, 50);
 };
 
+// 開啟選單：不依賴 unlock 事件（指標已解鎖時 unlock 不會觸發），直接在這裡恢復 UI
+// 開啟選單：不依賴 unlock 事件（指標已解鎖時 unlock 不會觸發），直接在這裡恢復 UI
 export function openMenu() {
   if (controls.isLocked) controls.unlock();
+
+  hideResumeHint();
   menuPanel.style.display = 'flex';
+
+  if (!state.isXRayMode) {
+    sliderWrap.style.opacity = '1';
+    sliderWrap.style.pointerEvents = 'auto';
+    setClimatePanelInstantVisible(true);
+  }
+
   const exitBtn = document.getElementById('exit-btn');
   if (exitBtn) exitBtn.classList.add('show');
   setDashboardAvailable(true);

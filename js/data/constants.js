@@ -66,11 +66,11 @@ export const WATER_EXIT_RECOVER_SPEED = 4.0;
 
 // ── 門 ──
 export const SLIDE_AXIS_OVERRIDE = {};
-export const SLIDE_SIGN_OVERRIDE = { 'kit_sliding_door': 1 };
+export const SLIDE_SIGN_OVERRIDE = { 'pass_kit_sliding_door': 1 };
 export const SWING_SIGN_OVERRIDE = {
-  'door_restroom_2': 1,
-  'door_livingroom': 1,
-  'door_livingroom_1': 1,
+  'pass_door_restroom_2': 1,
+  'pass_door_livingroom': 1,
+  'pass_door_livingroom_1': 1,
 };
 export const DOOR_FRONT_NORMAL_AXIS_OVERRIDE = {};
 export const DOOR_FRONT_NORMAL_SIGN_OVERRIDE = {};
@@ -78,7 +78,7 @@ export const TURN_UP_SIGN_OVERRIDE = {};
 export const TURN_UP_OPEN_ANGLE = THREE.MathUtils.degToRad(60);
 export const TURN_UP_AXIS_OVERRIDE = {};
 
-export const DOOR_GROUPS = [['door_livingroom', 'door_livingroom_1']];
+export const DOOR_GROUPS = [['pass_door_livingroom', 'pass_door_livingroom_1']];
 export const DOOR_PARTNER_MAP = {};
 DOOR_GROUPS.forEach(group => {
   group.forEach(name => {
@@ -93,8 +93,8 @@ export const DOOR_INDICATOR_HEIGHT_OFFSET = 1.0;
 export const DOOR_INDICATOR_DIR_SAMPLE_DIST = 0.6;
 
 export const DOOR_HINT_DEVICES = [
-  { name: 'door_livingroom', offsetX: 0.8 },
-  { name: 'kit_sliding_door', offsetX: 0 },
+  { name: 'pass_door_livingroom', offsetX: 0.8 },
+  { name: 'pass_kit_sliding_door', offsetX: 0 },
 ];
 export const DOOR_HINT_RADIUS = 3.5;
 export const DOOR_HINT_HEIGHT_OFFSET = 0.4;
