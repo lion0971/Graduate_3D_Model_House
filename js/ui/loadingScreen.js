@@ -88,14 +88,14 @@ tapPrompt.appendChild(leafStage);
 const tapPromptText = document.createElement('div');
 tapPromptText.textContent = '點擊畫面開始';
 Object.assign(tapPromptText.style, {
-  marginTop: 'clamp(8px, 2vw, 14px)',
+  marginTop: '14px',
   color: 'white',
-  fontSize: 'clamp(14px, 4vw, 20px)',
+  fontSize: '20px',
   fontWeight: 'bold',
-  letterSpacing: 'clamp(2px, 0.6vw, 4px)',
+  letterSpacing: '4px',
   textShadow: '0 2px 8px rgba(0,0,0,0.8)',
   background: 'rgba(0,0,0,0.35)',
-  padding: 'clamp(6px, 1.5vw, 10px) clamp(14px, 4vw, 24px)',
+  padding: '10px 24px',
   borderRadius: '30px',
   opacity: '0',
   transition: 'opacity 1.2s ease',
