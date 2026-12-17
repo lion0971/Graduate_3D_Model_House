@@ -95,7 +95,7 @@ Object.assign(tapPromptText.style, {
   letterSpacing: '4px',
   textShadow: '0 2px 8px rgba(0,0,0,0.8)',
   background: 'rgba(0,0,0,0.35)',
-  padding: '10px 24px',
+  padding: 'clamp(6px, 1.5vw, 10px) clamp(14px, 4vw, 24px)',
   borderRadius: '30px',
   opacity: '0',
   transition: 'opacity 1.2s ease',
