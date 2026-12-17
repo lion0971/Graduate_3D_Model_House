@@ -85,6 +85,8 @@ tapPromptRipple.className = 'tap-prompt-ripple';
 leafStage.appendChild(tapPromptRipple);
 tapPrompt.appendChild(leafStage);
 
+const isPortraitPhone = window.matchMedia('(orientation: portrait) and (max-width: 600px)').matches;
+
 const tapPromptText = document.createElement('div');
 tapPromptText.textContent = '點擊畫面開始';
 Object.assign(tapPromptText.style, {
@@ -95,11 +97,20 @@ Object.assign(tapPromptText.style, {
   letterSpacing: '4px',
   textShadow: '0 2px 8px rgba(0,0,0,0.8)',
   background: 'rgba(0,0,0,0.35)',
-  padding: 'clamp(6px, 1.5vw, 10px) clamp(14px, 4vw, 24px)',
+  padding: '10px 24px',
   borderRadius: '30px',
   opacity: '0',
   transition: 'opacity 1.2s ease',
 });
+
+if (isPortraitPhone) {
+  Object.assign(tapPromptText.style, {
+    whiteSpace: 'nowrap',       // 不換行，「始」字留在第一行
+    width: 'max-content',       // 寬度依文字實際長度撐開
+    maxWidth: '95vw',           // 最寬不超過螢幕 95%
+    boxSizing: 'border-box',
+  });
+}
 tapPrompt.appendChild(tapPromptText);
 document.body.appendChild(tapPrompt);
 
