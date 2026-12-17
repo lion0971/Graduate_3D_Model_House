@@ -1,3 +1,4 @@
+//滑鼠雙擊後面版
 import * as THREE from 'three';
 import { state, cachedSceneMeshes, bulbMeshes } from '../core/state.js';
 import { controls } from '../core/controls.js';
